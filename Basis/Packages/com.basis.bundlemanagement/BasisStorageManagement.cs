@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -47,11 +48,12 @@ public static class BasisStorageManagement
             return 0;
 
         long total = 0;
-        foreach (string file in Directory.GetFiles(folderPath))
+        DirectoryInfo folderInfo = new DirectoryInfo(folderPath);
+        foreach (FileInfo file in folderInfo.GetFiles( "*", SearchOption.AllDirectories))
         {
             try
             {
-                total += new FileInfo(file).Length;
+                total += file.Length;
             }
             catch (Exception)
             {
@@ -80,12 +82,16 @@ public static class BasisStorageManagement
             remoteUrl = meta.StoredRemote.RemoteBeeFileLocation;
 
             string beePath = meta.StoredLocal.DownloadedBeeFileLocation;
-            if (string.IsNullOrEmpty(beePath))
+            if (string.IsNullOrEmpty(beePath) && string.IsNullOrWhiteSpace(meta.UniqueVersion) == false)
             {
                 beePath = BasisIOManagement.GetBeeCacheFilePath(meta.UniqueVersion, meta.DownloadedPlatform);
             }
 
-            string metaFilePath = BasisIOManagement.GetMetaCacheFilePath(meta.UniqueVersion, meta.DownloadedPlatform);
+            string metaFilePath = string.Empty;
+            if (string.IsNullOrWhiteSpace(meta.UniqueVersion) == false)
+            {
+                metaFilePath = BasisIOManagement.GetMetaCacheFilePath(meta.UniqueVersion, meta.DownloadedPlatform);
+            }
 
             long fileSize = 0;
             DateTime lastWrite = DateTime.MinValue;
@@ -208,7 +214,7 @@ public static class BasisStorageManagement
         string folderPath = GetCacheFolderPath();
         if (Directory.Exists(folderPath))
         {
-            foreach (string file in Directory.GetFiles(folderPath))
+            foreach (string file in Directory.GetFiles(folderPath, "*", SearchOption.AllDirectories))
             {
                 TryDeleteFile(file);
             }
@@ -279,14 +285,17 @@ public static class BasisStorageManagement
         }
 
         string beePath = meta.StoredLocal.DownloadedBeeFileLocation;
-        if (string.IsNullOrEmpty(beePath))
+        if (string.IsNullOrEmpty(beePath) && string.IsNullOrWhiteSpace(meta.UniqueVersion) == false)
         {
             beePath = BasisIOManagement.GetBeeCacheFilePath(meta.UniqueVersion, meta.DownloadedPlatform);
         }
         TryDeleteFile(beePath);
 
-        string metaPath = BasisIOManagement.GetMetaCacheFilePath(meta.UniqueVersion, meta.DownloadedPlatform);
-        TryDeleteFile(metaPath);
+        if (string.IsNullOrWhiteSpace(meta.UniqueVersion) == false)
+        {
+            string metaPath = BasisIOManagement.GetMetaCacheFilePath(meta.UniqueVersion, meta.DownloadedPlatform);
+            TryDeleteFile(metaPath);
+        }
 
         BasisDebug.Log($"Deleted stored BEE file: {meta.UniqueVersion} [{meta.DownloadedPlatform}] (source: {meta.StoredRemote.RemoteBeeFileLocation})", BasisDebug.LogTag.Event);
         return true;
