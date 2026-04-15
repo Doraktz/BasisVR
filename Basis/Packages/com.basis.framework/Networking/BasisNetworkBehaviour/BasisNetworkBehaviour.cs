@@ -29,7 +29,6 @@ namespace Basis
         public bool IsOwnedLocallyOnClient = false;
         public ushort CurrentOwnerId;
         public BasisNetworkPlayer currentOwnedPlayer;
-
         /// <summary>
         /// the reason its start instead of awake is to make sure progation occurs to everything no matter the net connect
         /// </summary>
@@ -122,6 +121,8 @@ namespace Basis
         {
             if (uniqueEntityID == clientIdentifier)
             {
+                IsOwnedLocallyOnServer = false;
+                IsOwnedLocallyOnClient = false;
                 OnServerOwnershipDestroyed();
             }
         }
@@ -142,6 +143,7 @@ namespace Basis
                     BasisUnInitalizedPlayer UnInitalizedPlayer = new BasisUnInitalizedPlayer(CurrentOwnerId);
                     BasisDebug.LogError($"No Owner for Id {CurrentOwnerId} Creating Fake {nameof(BasisUnInitalizedPlayer)} this should only occur rarely");
                     UnInitalizedPlayer.Initialize();
+                    currentOwnedPlayer = UnInitalizedPlayer;
                     OnOwnershipTransfer(UnInitalizedPlayer);
                 }
             }
@@ -302,6 +304,18 @@ namespace Basis
             BasisOwnershipResult Result = await BasisNetworkOwnership.RequestCurrentOwnershipAsync(clientIdentifier, Timout);
             return Result;
         }
+
+        public bool TryGetOwnerId(out ushort OwnerId)
+        {
+            if (currentOwnedPlayer != null && currentOwnedPlayer.IsOwnerCached(clientIdentifier))
+            {
+                OwnerId = currentOwnedPlayer.playerId;
+                return true;
+            }
+            OwnerId = 0;
+            return false;
+        }
+
         public virtual void OnNetworkReady()
         {
 
