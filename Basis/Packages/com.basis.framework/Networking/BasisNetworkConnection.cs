@@ -84,6 +84,7 @@ namespace Basis.Scripts.Networking
                     playerUUID = basisLocalPlayer.UUID,
                     playerDisplayName = basisLocalPlayer.DisplayName,
                     playerPlatform = basisLocalPlayer.PlayerPlatform,
+                    playerCensoredDisplayName = string.Empty,
                 }
             };
 

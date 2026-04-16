@@ -48,6 +48,7 @@ namespace Basis.Network
                         playerDisplayName = name,
                         playerUUID = uuid,
                         playerPlatform = "Headless",
+                        playerCensoredDisplayName = string.Empty,
                     },
                     clientAvatarChangeMessage = new ClientAvatarChangeMessage
                     {
@@ -104,6 +105,7 @@ namespace Basis.Network
                     playerDisplayName = name,
                     playerUUID = uuid,
                     playerPlatform = "Headless",
+                    playerCensoredDisplayName = string.Empty,
                 },
                 clientAvatarChangeMessage = new ClientAvatarChangeMessage
                 {

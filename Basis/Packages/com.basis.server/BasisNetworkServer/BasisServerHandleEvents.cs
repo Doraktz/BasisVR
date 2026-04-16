@@ -251,6 +251,7 @@ namespace BasisServerHandle
                 //instead we can make sure all additional clients have them correct.
                 //this only occurs if the server is doing Auth checks.
                 ReadyMessage.playerMetaDataMessage.playerUUID = UUID;
+                ReadyMessage.playerMetaDataMessage.playerCensoredDisplayName = BasisNetworkChat.FilterMessage(ReadyMessage.playerMetaDataMessage.playerDisplayName);
                 PermissionIntegration.StorePlayerMeta(UUID, ReadyMessage.playerMetaDataMessage);
 
                Configuration Config = NetworkServer.Configuration;
@@ -705,7 +706,8 @@ namespace BasisServerHandle
                     {
                         playerDisplayName = "Error",
                         playerUUID = string.Empty,
-                        playerPlatform = string.Empty
+                        playerPlatform = string.Empty,
+                        playerCensoredDisplayName = "Error",
                     };
                     BNL.LogError("Unable to get Last Player Meta Data! Using Error Fallback");
                 }

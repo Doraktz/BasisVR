@@ -234,7 +234,7 @@ namespace Basis.Scripts.UI.NamePlate
         public void GenerateTextFactory(BasisRemotePlayer remotePlayer, BasisRemoteNamePlate namePlate)
         {
             Text.gameObject.SetActive(true);
-            Text.text = remotePlayer.DisplayName;
+            Text.text = remotePlayer.CensoredDisplayName;
             Text.ForceMeshUpdate();
 
             // Measure the baked text so the background fits its actual content.

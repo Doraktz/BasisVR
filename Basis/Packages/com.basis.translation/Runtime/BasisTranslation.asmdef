@@ -1,0 +1,21 @@
+{
+    "name": "BasisTranslation",
+    "rootNamespace": "Basis.Scripts.Translation",
+    "references": [
+        "Basis Framework",
+        "BasisNetworkCore",
+        "BasisDebug",
+        "BasisSDK",
+        "BasisSettings",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

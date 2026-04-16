@@ -253,6 +253,7 @@ namespace Basis.Scripts.BasisSdk.Players
         {
             CACM = cACM;
             DisplayName = PlayerMetaDataMessage.playerDisplayName;
+            CensoredDisplayName = PlayerMetaDataMessage.playerCensoredDisplayName;
             PlayerPlatform = PlayerMetaDataMessage.playerPlatform;
             SetSafeDisplayname();
             this.name = DisplayName;

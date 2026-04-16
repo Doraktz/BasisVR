@@ -37,6 +37,12 @@ namespace Basis.Scripts.BasisSdk.Players
         public string SafeDisplayName;
 
         /// <summary>
+        /// Server-calculated censored version of the display name with profanity filtered.
+        /// Used for user-facing UI such as join/leave notifications and nameplates.
+        /// </summary>
+        public string CensoredDisplayName;
+
+        /// <summary>
         /// Active avatar instance for this player, if any.
         /// </summary>
         public BasisAvatar BasisAvatar;

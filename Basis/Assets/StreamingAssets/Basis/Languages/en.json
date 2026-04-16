@@ -735,6 +735,29 @@
     { "key": "menu.individualPlayer.perfFilter.bypassedDescription", "value": "Bypassed for this player — performance limits ignored until you toggle off or reconnect." },
     { "key": "menu.individualPlayer.perfFilter.blockedPrefix", "value": "Avatar blocked: " },
     { "key": "menu.individualPlayer.perfFilter.trimmedPrefix", "value": "Trimmed by performance filter: " },
-    { "key": "menu.individualPlayer.perfFilter.bypassToggle", "value": "Bypass Limits For This Player" }
+    { "key": "menu.individualPlayer.perfFilter.bypassToggle", "value": "Bypass Limits For This Player" },
+
+    { "key": "settings.tab.translation", "value": "Translation" },
+    { "key": "settings.translation.title", "value": "Real-Time Translation" },
+    { "key": "settings.translation.master.title", "value": "Translation" },
+    { "key": "settings.translation.master.description", "value": "Translate incoming chat and voice to your language. Fully on-machine — no internet, no cloud, no API keys." },
+    { "key": "settings.translation.enabled", "value": "Enable Translation" },
+
+    { "key": "settings.translation.whisper.title", "value": "Speech-to-Text (whisper.cpp)" },
+    { "key": "settings.translation.whisper.description", "value": "Local speech recognition via whisper.cpp. Place whisper.dll in Plugins folder. Download a GGML model from huggingface.co/ggerganov/whisper.cpp (ggml-base.bin recommended)." },
+    { "key": "settings.translation.whisper.modelPath", "value": "Whisper Model Path (e.g. C:/Models/ggml-base.bin)" },
+
+    { "key": "settings.translation.llama.title", "value": "Translation (llama.cpp)" },
+    { "key": "settings.translation.llama.description", "value": "Local text translation via llama.cpp. Download llama-cli and a GGUF model from github.com/ggerganov/llama.cpp/releases. Recommended: Llama 3.2 1B Q4 for fast translation." },
+    { "key": "settings.translation.llama.exePath", "value": "llama-cli Path (e.g. C:/llama.cpp/llama-cli.exe)" },
+    { "key": "settings.translation.llama.modelPath", "value": "GGUF Model Path (e.g. C:/Models/llama-3.2-1b.Q4_K_M.gguf)" },
+
+    { "key": "settings.translation.features.title", "value": "Features" },
+    { "key": "settings.translation.chat.enabled", "value": "Translate Chat Messages" },
+    { "key": "settings.translation.voice.enabled", "value": "Translate Voice (Speech-to-Text)" },
+    { "key": "settings.translation.voice.title", "value": "Voice Settings" },
+    { "key": "settings.translation.voice.description", "value": "Fine-tune how voice audio is segmented into utterances for transcription." },
+    { "key": "settings.translation.voice.gap", "value": "Utterance Gap (seconds)" },
+    { "key": "settings.translation.voice.maxPlayers", "value": "Max Players to Translate" }
   ]
 }

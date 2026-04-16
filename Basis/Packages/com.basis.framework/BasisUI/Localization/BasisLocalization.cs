@@ -313,6 +313,31 @@ namespace Basis.BasisUI
             return Path.Combine(Application.streamingAssetsPath, LanguagesFolder);
         }
 
+        /// <summary>
+        /// Sort priority by total global speakers (native + L2). Lower value
+        /// means higher in the dropdown. Languages not in this table fall to
+        /// the end, ordered alphabetically by code.
+        /// </summary>
+        private static readonly Dictionary<string, int> LanguageSortOrder = new(StringComparer.OrdinalIgnoreCase)
+        {
+            { "en",    0 },
+            { "ja",    1 },
+            { "ru",    2 },
+            { "zh-CN", 3 },
+            { "zh",    4 },
+            { "hi",    5 },
+            { "es",    6 },
+            { "es-MX", 7 },
+            { "fr",    8 },
+            { "ar",    9 },
+            { "bn",   10 },
+            { "pt",   11 },
+            { "ur",   12 },
+            { "de",   13 },
+            { "it",   14 },
+            { "nl",   15 },
+        };
+
         private static void DiscoverAvailableLanguages()
         {
             _available.Clear();
@@ -345,6 +370,20 @@ namespace Basis.BasisUI
 
                 string nativeName = ReadNativeName(files[i], code);
                 _available.Add(new LanguageOption(code, nativeName));
+            }
+
+            // Sort non-English entries by global speaker count.
+            // Index 0 is always English (the default); keep it pinned.
+            if (_available.Count > 2)
+            {
+                const int unlisted = 999;
+                _available.Sort(1, _available.Count - 1, Comparer<LanguageOption>.Create((a, b) =>
+                {
+                    LanguageSortOrder.TryGetValue(a.Code, out int pa); if (pa == 0 && !LanguageSortOrder.ContainsKey(a.Code)) pa = unlisted;
+                    LanguageSortOrder.TryGetValue(b.Code, out int pb); if (pb == 0 && !LanguageSortOrder.ContainsKey(b.Code)) pb = unlisted;
+                    int cmp = pa.CompareTo(pb);
+                    return cmp != 0 ? cmp : string.Compare(a.Code, b.Code, StringComparison.OrdinalIgnoreCase);
+                }));
             }
         }
 

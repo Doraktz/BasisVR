@@ -315,7 +315,7 @@ namespace Basis.BasisUI
             descriptor.SetTitle(BasisLocalization.Get("settings.general.title"));
 
             TextMeshProUGUI titleLabel = panel.Descriptor.TitleLabel;
-            if (titleLabel != null) titleLabel.text = target.DisplayName;
+            if (titleLabel != null) titleLabel.text = target.CensoredDisplayName;
 
             var root = tab.Descriptor.ContentParent;
             var infoGroup = PanelElementDescriptor.CreateNew(PanelElementDescriptor.ElementStyles.Group, root);
@@ -324,7 +324,7 @@ namespace Basis.BasisUI
 
             var Descriptor = PanelElementDescriptor.CreateNew(PanelElementDescriptor.ElementStyles.Group,infoGroup.ContentParent);
             Descriptor.SetTitle(BasisLocalization.Get("menu.individualPlayer.name"));
-            Descriptor.SetDescription(remotePlayer.DisplayName);
+            Descriptor.SetDescription(remotePlayer.CensoredDisplayName);
 
             var PlatformDescriptor = PanelElementDescriptor.CreateNew(PanelElementDescriptor.ElementStyles.Group, infoGroup.ContentParent);
             PlatformDescriptor.SetTitle(BasisLocalization.Get("menu.individualPlayer.platform"));
@@ -689,7 +689,7 @@ namespace Basis.BasisUI
                 {
                     BasisMainMenu.Instance.OpenDialogue(
                         BasisLocalization.Get("menu.individualPlayer.kick.dialog.title"),
-                        BasisLocalization.Get("menu.individualPlayer.kick.dialog.body", remotePlayer.DisplayName),
+                        BasisLocalization.Get("menu.individualPlayer.kick.dialog.body", remotePlayer.CensoredDisplayName),
                         BasisLocalization.Get("menu.individualPlayer.kick"),
                         BasisLocalization.Get("ui.cancel"),
                         confirmed => { if (confirmed) BasisNetworkModeration.SendKick(targetUUID, ""); });
@@ -702,7 +702,7 @@ namespace Basis.BasisUI
                 {
                     BasisMainMenu.Instance.OpenDialogue(
                         BasisLocalization.Get("menu.individualPlayer.ban.dialog.title"),
-                        BasisLocalization.Get("menu.individualPlayer.ban.dialog.body", remotePlayer.DisplayName),
+                        BasisLocalization.Get("menu.individualPlayer.ban.dialog.body", remotePlayer.CensoredDisplayName),
                         BasisLocalization.Get("menu.individualPlayer.ban"),
                         BasisLocalization.Get("ui.cancel"),
                         confirmed => { if (confirmed) BasisNetworkModeration.SendBan(targetUUID, ""); });
@@ -715,7 +715,7 @@ namespace Basis.BasisUI
                 {
                     BasisMainMenu.Instance.OpenDialogue(
                         BasisLocalization.Get("menu.individualPlayer.ipBan.dialog.title"),
-                        BasisLocalization.Get("menu.individualPlayer.ipBan.dialog.body", remotePlayer.DisplayName),
+                        BasisLocalization.Get("menu.individualPlayer.ipBan.dialog.body", remotePlayer.CensoredDisplayName),
                         BasisLocalization.Get("menu.individualPlayer.ipBan"),
                         BasisLocalization.Get("ui.cancel"),
                         confirmed => { if (confirmed) BasisNetworkModeration.SendIPBan(targetUUID, ""); });

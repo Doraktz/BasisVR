@@ -7,12 +7,17 @@ public static partial class SerializableBasis
         public string playerUUID;
         public string playerDisplayName;
         public string playerPlatform;
+        /// <summary>
+        /// Server-calculated censored version of playerDisplayName.
+        /// Empty when sent by the client; filled by the server before broadcast.
+        /// </summary>
+        public string playerCensoredDisplayName;
         public void Deserialize(NetDataReader Writer)
         {
             Writer.Get(out playerUUID);
             Writer.Get(out playerDisplayName);
             Writer.Get(out playerPlatform);
-
+            Writer.Get(out playerCensoredDisplayName);
         }
         public void Serialize(NetDataWriter Writer)
         {
@@ -39,6 +44,14 @@ public static partial class SerializableBasis
             else
             {
                 Writer.Put("Failure");
+            }
+            if (string.IsNullOrEmpty(playerCensoredDisplayName) == false)
+            {
+                Writer.Put(playerCensoredDisplayName);
+            }
+            else
+            {
+                Writer.Put(string.Empty);
             }
         }
     }

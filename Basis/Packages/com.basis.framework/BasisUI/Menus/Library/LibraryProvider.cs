@@ -1798,7 +1798,7 @@ namespace Basis.BasisUI
                 BasisNetworkPlayer player = TryFindPlayer(itemKey.UUIDOfCreator);
                 if(TryFindPlayer(itemKey.UUIDOfCreator) != null)
                 {
-                    createdDisplayName = LibraryProviderStrUtil.TitleToCase(player.displayName);
+                    createdDisplayName = LibraryProviderStrUtil.TitleToCase(player.censoredDisplayName);
                 }
             }
 

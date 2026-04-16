@@ -70,6 +70,13 @@ namespace Basis.Scripts.Networking.Receivers
 
         // ==================== Decode pipeline ====================
 
+        /// <summary>
+        /// Fired after Opus decode completes with the decoded PCM samples.
+        /// Parameters: playerId, pcmBuffer (borrowed — do not hold reference), sampleCount.
+        /// Fires on a worker thread — subscribers must be thread-safe.
+        /// </summary>
+        public static event Action<ushort, float[], int> OnPcmDecoded;
+
         public void OnDecode(byte[] data, int length)
         {
 #if UNITY_SERVER
@@ -79,6 +86,7 @@ namespace Basis.Scripts.Networking.Receivers
             {
                 pcmLength = decoder.Decode(data, length, pcmBuffer, RemoteOpusSettings.FrameSize, false);
                 VoiceBuffer.PushDecoded(pcmBuffer, pcmLength, true);
+                OnPcmDecoded?.Invoke(BasisNetworkReceiver.playerId, pcmBuffer, pcmLength);
             }
 #endif
         }

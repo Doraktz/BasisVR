@@ -261,7 +261,7 @@ namespace Basis.Scripts.UI
             if (!BasisSettingsDefaults.JoinNotifications.RawValue)
                 return;
 
-            string name = networkPlayer.displayName;
+            string name = networkPlayer.censoredDisplayName;
             if (string.IsNullOrEmpty(name))
             {
                 name = "Unknown";
@@ -275,7 +275,7 @@ namespace Basis.Scripts.UI
             if (!BasisSettingsDefaults.LeaveNotifications.RawValue)
                 return;
 
-            string name = networkPlayer.displayName;
+            string name = networkPlayer.censoredDisplayName;
             if (string.IsNullOrEmpty(name))
             {
                 name = "Unknown";

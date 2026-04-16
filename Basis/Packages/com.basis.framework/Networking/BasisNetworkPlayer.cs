@@ -493,7 +493,22 @@ namespace Basis.Scripts.Networking.NetworkedAvatar
                 }
             }
         }
-        
+
+        public string censoredDisplayName
+        {
+            get
+            {
+                if (Player != null)
+                {
+                    return Player.CensoredDisplayName;
+                }
+                else
+                {
+                    return string.Empty;
+                }
+            }
+        }
+
         public string SafeDisplayName
         {
             get
